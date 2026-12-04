@@ -1,6 +1,6 @@
 import pytest
 
-from src.calc import add, divide, multiply, subtract
+from src.calc import add, divide, multiply, power, subtract
 
 
 def test_add():
@@ -22,3 +22,20 @@ def test_divide():
 def test_divide_by_zero():
     with pytest.raises(ValueError):
         divide(1, 0)
+
+
+def test_power_positive_exponent():
+    assert power(2, 3) == 8
+
+
+def test_power_zero_exponent():
+    assert power(5, 0) == 1
+
+
+def test_power_negative_exponent():
+    assert power(2, -2) == 0.25
+
+
+def test_power_zero_base_negative_exponent():
+    with pytest.raises(ValueError, match="Cannot raise zero to a negative power"):
+        power(0, -1)
