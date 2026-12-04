@@ -21,3 +21,10 @@ def divide(a, b):
     if b == 0:
         raise ValueError("Cannot divide by zero")
     return a / b
+
+
+def power(base, exponent):
+    """Return base raised to exponent. Raises ValueError if base is zero and exponent is negative."""
+    if base == 0 and exponent < 0:
+        raise ValueError("Cannot raise zero to a negative power")
+    return base**exponent
